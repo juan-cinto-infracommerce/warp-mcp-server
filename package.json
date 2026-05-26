@@ -1,0 +1,42 @@
+{
+  "name": "warp-magento-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server for Warp Engine + Magento 2 development workflow",
+  "main": "server.js",
+  "type": "module",
+  "bin": {
+    "warp-magento-mcp-server": "server.js"
+  },
+  "files": [
+    "server.js",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --inspect server.js"
+  },
+  "keywords": [
+    "mcp",
+    "server",
+    "warp",
+    "warp-engine",
+    "magento",
+    "magento2",
+    "development",
+    "php",
+    "mysql",
+    "docker"
+  ],
+  "author": "Infracommerce",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/juan-cinto-infracommerce/warp-mcp-server.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
