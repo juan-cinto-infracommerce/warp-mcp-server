@@ -6,12 +6,12 @@ A Model Context Protocol (MCP) server that integrates AI assistants with **Warp 
 
 - **Environment Management**: Start/stop projects (`warp start` / `warp stop`)
 - **Environment Info**: List running containers and service configuration (`warp ps`, `warp info`)
-- **Database Operations**: Execute SQL queries in the project database (`warp mysql connect`)
-- **PHP Scripts**: Run PHP scripts inside the container (`warp docker exec php`)
-- **Magento CLI**: Execute `bin/magento` commands (`warp magento`)
+- **Database Operations**: Execute SQL queries in the project database
+- **PHP Scripts**: Run PHP scripts inside the container
+- **Magento CLI**: Execute `bin/magento` commands
 - **Unit Testing**: Run PHPUnit tests inside the container
-- **Composer**: Manage dependencies (`warp composer`)
-- **Project Init**: Initialize a Warp project non-interactively (`warp init --no-interaction`)
+- **Composer**: Manage dependencies
+- **Project Init**: Initialize a Warp project non-interactively
 
 ## Prerequisites
 
@@ -21,20 +21,40 @@ A Model Context Protocol (MCP) server that integrates AI assistants with **Warp 
 
 ## Installation
 
-1. Clone or download this repository
-2. Install dependencies:
-
 ```bash
-npm install
+npm install -g warp-magento-mcp-server
 ```
 
-3. Configure your MCP client (see Configuration section below)
+Or use directly with `npx` (no install needed):
+
+```bash
+npx warp-magento-mcp-server
+```
 
 ## Configuration
 
 ### For Warp (Recommended)
 
 Create or update `~/.warp/.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "warp-magento": {
+      "command": "npx",
+      "args": ["warp-magento-mcp-server"]
+    }
+  }
+}
+```
+
+Warp will auto-spawn the server on startup. You can manage it from **Settings → Agents → MCP servers**.
+
+Alternatively, use the built-in `/agent-add-mcp` slash command inside Warp to let the agent configure it for you.
+
+#### Using a local clone instead of npx
+
+If you prefer to run from source:
 
 ```json
 {
@@ -48,12 +68,6 @@ Create or update `~/.warp/.mcp.json`:
 }
 ```
 
-Replace `/absolute/path/to/warp-mcp-server` with the actual path where you cloned this repo.
-
-Warp will auto-spawn the server on startup. You can manage it from **Settings → Agents → MCP servers**.
-
-Alternatively, use the built-in `/agent-add-mcp` slash command inside Warp to let the agent configure it for you.
-
 ### For Claude Desktop
 
 Add to your `claude_desktop_config.json`:
@@ -62,8 +76,8 @@ Add to your `claude_desktop_config.json`:
 {
   "mcpServers": {
     "warp-magento": {
-      "command": "node",
-      "args": ["/absolute/path/to/warp-mcp-server/server.js"]
+      "command": "npx",
+      "args": ["warp-magento-mcp-server"]
     }
   }
 }
@@ -104,17 +118,17 @@ Shows configured values for all services — PHP, MySQL, Redis, Nginx, etc. (`wa
 ---
 
 ### `warp_db_query`
-Executes a SQL query in the project database (`warp mysql connect` via stdin).
+Executes a SQL query in the project database via `docker-compose exec`.
 
 **Parameters:**
 - `project_path` (required): Path to the project directory
 - `query` (required): SQL query to execute
-- `database` (optional): Database name (default: `warp_db`)
+- `database` (optional): Database name (defaults to `DATABASE_NAME` from project `.env`)
 
 ---
 
 ### `warp_php_script`
-Runs a PHP script inside the container (`warp docker exec -T php php <script>`).
+Runs a PHP script inside the container.
 
 **Parameters:**
 - `project_path` (required): Path to the project directory
@@ -168,7 +182,6 @@ Initializes the Warp project without the interactive wizard (`warp init --no-int
 - Each project must have a `./warp` script at its root — this is the Warp Engine entry point
 - The MCP server runs commands by executing `bash ./warp <subcommand>` from the project directory
 - Check MCP server logs in Warp: **Settings → Agents → MCP servers → View Logs**
-- Run `node server.js` directly to see startup errors
 
 ## License
 
